@@ -109,8 +109,12 @@ pr_lib.addExports('OpenDocumentService', integration(function(source, npcId)
     if ok then pr_lib.triggerClientEvent('forge-dk:client:service', source, data) end
     return ok, data
 end))
-pr_lib.addCommand('forgedk', { help = 'Forge DK', canAccess = Service.admin }, function(source)
+pr_lib.addCommand('forgedk', { help = 'Forge DK', canAccess = Service.admin, suggestionAccess = Service.admin }, function(source)
     if source > 0 and Service.admin(source) then pr_lib.triggerClientEvent('forge-dk:client:admin', source) end
+end)
+pr_lib.addExports('CanOpenForgeBossPanel', function(source)
+    return GetInvokingResource() == 'forge-boss' and type(source) == 'number'
+        and source > 0 and Service.admin(source)
 end)
 AddEventHandler('playerDropped', function()
     pr_lib.cache.clear('forge-dk:session:' .. source)
